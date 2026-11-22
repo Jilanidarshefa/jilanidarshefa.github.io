@@ -20,7 +20,8 @@ window.SITE_CONTENT = {
     philosophy: "Her approach allows space to explore each person’s unique life history, childhood experiences, emotional wellbeing, physical concerns, daily routines, lifestyle, and overall wellbeing. She encourages open communication and collaboration with all members of your healthcare team, supporting a holistic and individual-centred approach to care.",
     credentials: [
       "Professional Member, Australian Homoeopathic Association (AHA)",
-      "Bachelor of Homoeopathic Medicine and Surgery (BHMS - Australian Recognised)"
+      "Bachelor of Homoeopathic Medicine and Surgery (BHMS) 
+      Assessed by VETASSESS, Australia, as comparable to an Australian Qualifications Framework (AQF) Bachelor Degree"
     ],
     languages: ["Bengali", "English", "Persian", "Urdu", "Hindi"]
   },
