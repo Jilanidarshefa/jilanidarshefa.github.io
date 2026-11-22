@@ -11,7 +11,7 @@ window.SITE_CONTENT = {
     headline: "A calm space to share your story",
     introduction: "Personalised homoeopathic consultations—where there is time to listen, understand and consider your holistic wellbeing."
   },
-  doctor: {
+  : {
     name: "Salma Afroz",
     membership: "Professional Member, Australian Homoeopathic Association (AHA)",
     shortTitle: "Qualified Homoeopathic Practitioner",
