@@ -15,7 +15,7 @@ window.SITE_CONTENT = {
     name: "Salma Afroz",
     membership: "Professional Member, Australian Homoeopathic Association (AHA)",
     shortTitle: "Qualified Homoeopathic Practitioner",
-    photo: "", // Example: "assets/salma-afroz.jpg"
+    photo: "assets/Screenshot 2026-11-27 124853.png", // Example: "assets/salma-afroz.jpg"
     bio: "Salma Afroz offers personalised consultations in a respectful, caring, and supportive environment.",
     philosophy: "Her approach allows space to explore each person’s unique life history, childhood experiences, emotional wellbeing, physical concerns, daily routines, lifestyle, and overall wellbeing. She encourages open communication and collaboration with all members of your healthcare team, supporting a holistic and individual-centred approach to care.",
     credentials: [
@@ -27,7 +27,7 @@ window.SITE_CONTENT = {
   clinic: {
     name: "Jilani Dar Shefa",
     tagline: "Natural Health - Homoeo Clinic",
-    location: "Melbourne, Australia",
+    location: "Box Hill South, Melbourne, Australia",
     address: "",
     mapUrl: "",
     appointmentTypes: "Clinic · Home visit · Online Call",
