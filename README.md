@@ -38,6 +38,7 @@ The defaults below are already present in `content.js`. Replace placeholder text
 | Clinic | `name` | `Jilani Dar Shefa`; shown in the header, footer, and browser tab |
 | Clinic | `tagline` | `Natural Health - Homoeo Clinic`; second line under the hospital name |
 | Clinic | `location` | City and country |
+| Clinic | `logo` | Hospital logo, shown beside the name in the header, contact card, and footer and as the browser-tab icon; e.g. `assets/logo.png`. Empty shows the first letter of the name |
 | Clinic | `photo` | Hospital photo for the large picture at the top; e.g. `assets/hospital.jpg`. Empty keeps the default picture |
 | Clinic | `about` | Opening sentence of the About section |
 | Clinic | `description` | Further hospital details in the About section |
@@ -96,6 +97,10 @@ The photo appears in the **Practitioner** section. Until one is supplied, her in
 ## Adding a hospital photo
 
 Upload the picture to `assets` the same way, then set `photo` inside the `clinic` group, e.g. `photo: "assets/hospital.jpg"`. It replaces the large picture at the top of the page; the generated still-life image is used while it is empty.
+
+## Adding the hospital logo
+
+Upload the logo to `assets` the same way (a PNG with a transparent background works best, at least 200 pixels tall), then set `logo` inside the `clinic` group, e.g. `logo: "assets/logo.png"`. It replaces the letter in the circle beside the hospital name.
 
 ## Publish with GitHub Pages
 

@@ -30,6 +30,10 @@ window.SITE_CONTENT = {
     name: "Jilani Dar Shefa",
     tagline: "Natural Health - Homoeo Clinic",
     location: "Box Hill South, Melbourne, Australia",
+    // Hospital logo, shown beside the name at the top of the page, in the
+    // contact card, and at the bottom, and as the small icon on the browser tab.
+    // Leave empty ("") to show the first letter of the name instead.
+    logo: "", // Example: "assets/logo.png"
     // Hospital photo, shown as the large picture at the top of the page.
     // Leave empty ("") to keep the default picture.
     photo: "", // Example: "assets/hospital.jpg"

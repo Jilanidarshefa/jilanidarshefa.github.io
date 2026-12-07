@@ -43,11 +43,7 @@
 
   if (!data.doctor.membership) document.querySelector(".member-badge")?.remove();
 
-  /* The header and footer carry the hospital's initial; the practitioner's is
-     used for the photo placeholder and the contact card. */
   const initial = (name) => plain(name).replace(/^dr\.?\s+/i, "").trim().charAt(0).toUpperCase();
-  const initials = initial(data.doctor.name);
-  document.querySelectorAll(".brand-mark").forEach((mark) => (mark.textContent = initial(data.clinic.name)));
 
   /* clinic.photo is the large picture at the top; doctor.photo is the portrait
      in the Practitioner section. Either may be left empty. */
@@ -58,7 +54,7 @@
   }
   document.querySelector("#practitioner-photo").innerHTML = data.doctor.photo
     ? `<img src="${escapeHtml(data.doctor.photo)}" alt="Portrait of ${escapeHtml(plain(data.doctor.name))}" loading="lazy" />`
-    : `<span aria-hidden="true">${initials}</span>`;
+    : `<span aria-hidden="true">${initial(data.doctor.name)}</span>`;
 
   /* Rendered lists ----------------------------------------- */
   /* A fact may hold several lines; each becomes its own <dd> under the label. */
@@ -178,7 +174,7 @@
     ["Email", icons.email, email, `mailto:${email}`]
   ].filter(([, , value]) => value);
   document.querySelector("#contact-card").innerHTML = `
-    <div class="contact-name"><span class="brand-mark">${initials}</span><div><strong>${text(data.doctor.name)}</strong><small>${text(data.clinic.name)}</small>${data.clinic.tagline ? `<small class="contact-tagline">${text(data.clinic.tagline)}</small>` : ""}</div></div>
+    <div class="contact-name"><span class="brand-mark" aria-hidden="true"></span><div><strong>${text(data.clinic.name)}</strong>${data.clinic.tagline ? `<small>${text(data.clinic.tagline)}</small>` : ""}</div></div>
     <div class="contact-details">${contactItems
       .map(
         ([label, icon, value, href]) =>
@@ -198,6 +194,20 @@
         ? `<a class="button button-wide" href="mailto:${escapeHtml(email)}">Email us <span class="button-arrow">↗</span></a>`
         : ""
     }`;
+
+  /* Every brand mark (header, contact card, footer) carries the hospital's
+     initial. clinic.logo replaces it and doubles as the browser-tab icon. */
+  document.querySelectorAll(".brand-mark").forEach((mark) => (mark.textContent = initial(data.clinic.name)));
+  if (data.clinic.logo) {
+    document.querySelectorAll(".brand-mark").forEach((mark) => {
+      mark.classList.add("has-logo");
+      mark.innerHTML = `<img src="${escapeHtml(data.clinic.logo)}" alt="" />`;
+    });
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.href = data.clinic.logo;
+    document.head.append(icon);
+  }
 
   document.querySelector("#footer-disclaimer").innerHTML = text(data.legal.disclaimer);
   document.querySelector("#year").textContent = new Date().getFullYear();
