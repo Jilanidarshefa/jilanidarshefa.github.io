@@ -36,21 +36,29 @@
     else element.remove();
   });
 
-  document.title = `${plain(data.doctor.name)} | ${plain(data.doctor.shortTitle)}`;
+  document.title = [data.clinic.name, data.clinic.tagline].filter(Boolean).map(plain).join(" | ");
   document.querySelector('meta[name="description"]').content = plain(data.site.introduction);
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = plain(data.site.introduction);
 
   if (!data.doctor.membership) document.querySelector(".member-badge")?.remove();
 
-  const initials = plain(data.doctor.name).replace(/^dr\.?\s+/i, "").trim().charAt(0).toUpperCase();
-  document.querySelectorAll(".brand-mark").forEach((mark) => (mark.textContent = initials));
+  /* The header and footer carry the hospital's initial; the practitioner's is
+     used for the photo placeholder and the contact card. */
+  const initial = (name) => plain(name).replace(/^dr\.?\s+/i, "").trim().charAt(0).toUpperCase();
+  const initials = initial(data.doctor.name);
+  document.querySelectorAll(".brand-mark").forEach((mark) => (mark.textContent = initial(data.clinic.name)));
 
-  if (data.doctor.photo) {
+  /* clinic.photo is the large picture at the top; doctor.photo is the portrait
+     in the Practitioner section. Either may be left empty. */
+  if (data.clinic.photo) {
     const image = document.querySelector(".hero-image img");
-    image.src = data.doctor.photo;
-    image.alt = `Portrait of ${plain(data.doctor.name)}`;
+    image.src = data.clinic.photo;
+    image.alt = `${plain(data.clinic.name)}`;
   }
+  document.querySelector("#practitioner-photo").innerHTML = data.doctor.photo
+    ? `<img src="${escapeHtml(data.doctor.photo)}" alt="Portrait of ${escapeHtml(plain(data.doctor.name))}" loading="lazy" />`
+    : `<span aria-hidden="true">${initials}</span>`;
 
   /* Rendered lists ----------------------------------------- */
   /* A fact may hold several lines; each becomes its own <dd> under the label. */
@@ -63,6 +71,20 @@
     .filter(([, lines]) => lines.length);
   document.querySelector("#quick-facts").innerHTML = facts
     .map(([label, lines]) => `<div><dt>${label}</dt>${lines.map((line) => `<dd>${text(line)}</dd>`).join("")}</div>`)
+    .join("");
+
+  const clinicFacts = [
+    ["Location", data.clinic.address || data.clinic.location],
+    ["Consultations", data.clinic.appointmentTypes],
+    ["Hours", data.clinic.hours]
+  ].filter(([, value]) => value);
+  document.querySelector("#clinic-facts").innerHTML = clinicFacts
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${text(value)}</dd></div>`)
+    .join("");
+
+  document.querySelector("#practitioner-languages").innerHTML = (data.doctor.languages || [])
+    .filter(Boolean)
+    .map((language) => `<li>${text(language)}</li>`)
     .join("");
 
   document.querySelector("#credentials").innerHTML = data.doctor.credentials
@@ -88,7 +110,7 @@
   document.querySelector("#areas").innerHTML = data.areas.items
     .map(
       (item, index) =>
-        `<div class="reveal"><span>0${index + 1}</span><p>${text(item)}</p><i aria-hidden="true">↗</i></div>`
+        `<div class="reveal"><span>0${index + 1}</span><p>${text(item)}</p></div>`
     )
     .join("");
 

@@ -1,4 +1,4 @@
-# Dr. Salma Afroz — practice website
+# Jilani Dar Shefa — hospital website
 
 A fast, responsive, single-page website built with plain HTML, CSS, and JavaScript. It is ready for GitHub Pages and has no build step or paid dependency.
 
@@ -28,16 +28,19 @@ The defaults below are already present in `content.js`. Replace placeholder text
 | Site | `headline` | `A calm space to tell your whole health story.` |
 | Site | `introduction` | Short introduction shown in the hero |
 | Doctor | `name` | `Dr. Salma Afroz` |
-| Doctor | `membership` | `Professional Member, Australian Homoeopathic Association (AHA)`; shown under the name in the header, hero badge, and footer |
+| Doctor | `membership` | `Professional Member, Australian Homoeopathic Association (AHA)`; shown in the hero badge and the Practitioner section |
 | Doctor | `shortTitle` | `Qualified Homoeopathic Practitioner` |
-| Doctor | `photo` | Empty; use `assets/salma-afroz.jpg` after adding a photo |
+| Doctor | `photo` | Practitioner's photo, shown in the Practitioner section; e.g. `assets/salma-afroz.jpg`. Empty shows her initial instead |
 | Doctor | `bio` | Short professional biography |
 | Doctor | `philosophy` | How she works and what she values |
 | Doctor | `credentials` | A list of licences, degrees, memberships, and years |
 | Doctor | `languages` | `Bangla`, `English` |
-| Clinic | `name` | `Jilani Dar Shefa` |
-| Clinic | `tagline` | `Natural Health - Homoeo Clinic`; second line under the practice name |
+| Clinic | `name` | `Jilani Dar Shefa`; shown in the header, footer, and browser tab |
+| Clinic | `tagline` | `Natural Health - Homoeo Clinic`; second line under the hospital name |
 | Clinic | `location` | City and country |
+| Clinic | `photo` | Hospital photo for the large picture at the top; e.g. `assets/hospital.jpg`. Empty keeps the default picture |
+| Clinic | `about` | Opening sentence of the About section |
+| Clinic | `description` | Further hospital details in the About section |
 | Clinic | `address` | Full public clinic address; optional |
 | Clinic | `mapUrl` | Google Maps share link; optional |
 | Clinic | `appointmentTypes` | In-person/online availability |
@@ -86,9 +89,13 @@ Avoid publishing patient names, private health information, unverified testimoni
 1. Prepare a clear portrait named `salma-afroz.jpg` (roughly 1200 × 1500 pixels, under 1 MB).
 2. In GitHub, open the `assets` folder and choose **Add file → Upload files**.
 3. Upload the image and commit it.
-4. Change `photo: ""` in `content.js` to `photo: "assets/salma-afroz.jpg"` and commit again.
+4. In `content.js`, find `photo` inside the `doctor` group and set it to `photo: "assets/salma-afroz.jpg"`, then commit again.
 
-The generated still-life image is used until a photo is supplied.
+The photo appears in the **Practitioner** section. Until one is supplied, her initial is shown there.
+
+## Adding a hospital photo
+
+Upload the picture to `assets` the same way, then set `photo` inside the `clinic` group, e.g. `photo: "assets/hospital.jpg"`. It replaces the large picture at the top of the page; the generated still-life image is used while it is empty.
 
 ## Publish with GitHub Pages
 

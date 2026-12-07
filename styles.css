@@ -262,17 +262,10 @@ h3 { font-size: 1.65rem; letter-spacing: -0.02em; }
 }
 .brand-text { min-width: 0; }
 .brand-text strong { display: block; font-size: 1rem; letter-spacing: -0.01em; }
-.brand-text small { display: block; font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); }
-.brand-membership {
-  color: var(--terra) !important;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em !important;
-  font-size: 0.6rem !important;
-  margin: 0.15rem 0 0.1rem;
-}
+.brand-text small { display: block; font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+.header-cta { flex: none; white-space: nowrap; }
 
-#site-nav { display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
+#site-nav { display: flex; gap: clamp(1rem, 1.7vw, 2rem); }
 #site-nav a {
   position: relative;
   text-decoration: none;
@@ -542,6 +535,84 @@ h3 { font-size: 1.65rem; letter-spacing: -0.02em; }
   font-size: 0.7rem;
 }
 
+/* Hospital facts under the About text */
+.clinic-facts { margin: 2.8rem 0 0; border-top: 1px solid var(--line); }
+.clinic-facts div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.clinic-facts dt {
+  padding-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.clinic-facts dd { margin: 0; font-size: 0.95rem; }
+
+/* Practitioner */
+.practitioner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: start;
+  background: linear-gradient(180deg, var(--sage-soft) 0%, var(--cream) 100%);
+}
+.practitioner-card {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  max-width: 340px;
+  padding: 1.1rem 1.1rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--r-lg);
+  background: rgba(255, 253, 248, 0.8);
+  box-shadow: var(--shadow-md), var(--glass-edge);
+}
+.practitioner-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.4rem;
+  border-radius: var(--r-md);
+  background: radial-gradient(120% 120% at 30% 20%, #2f6354 0%, var(--forest) 60%);
+  overflow: hidden;
+}
+.practitioner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.practitioner-photo span { color: var(--paper); font: 300 5rem/1 var(--serif); }
+.practitioner-card h3 { padding: 0 0.4rem; }
+.practitioner-card > p { margin: 0; padding: 0 0.4rem; }
+.practitioner-card .practitioner-membership {
+  margin-top: 0.6rem;
+  color: var(--terra);
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+.practitioner-card .practitioner-title { margin-top: 0.3rem; color: var(--muted); font-size: 0.86rem; }
+.practitioner-languages {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.1rem 0 0;
+  padding: 1.1rem 0.4rem 0;
+  border-top: 1px solid var(--line);
+}
+.practitioner-languages:empty { display: none; }
+.practitioner-languages li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  color: var(--forest);
+}
+.practitioner .prose h2 { margin-bottom: 2rem; }
+
 /* Approach */
 .approach { background: var(--paper); }
 .consultation-modes {
@@ -623,10 +694,6 @@ h3 { font-size: 1.65rem; letter-spacing: -0.02em; }
 .area-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; align-content: start; }
 .area-list div {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0.75rem;
   padding: 1.3rem 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: var(--r-md);
@@ -645,17 +712,9 @@ h3 { font-size: 1.65rem; letter-spacing: -0.02em; }
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  grid-column: 1 / -1;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.35rem;
 }
 .area-list p { margin: 0; font: 400 1.22rem/1.3 var(--serif); }
-.area-list i {
-  font-style: normal;
-  color: var(--terra);
-  opacity: 0.5;
-  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
-}
-.area-list div:hover i { transform: translate(3px, -3px); opacity: 1; }
 
 /* Prepare */
 .prepare {
@@ -917,7 +976,6 @@ footer {
 .footer-identity { display: flex; align-items: center; gap: 1rem; }
 .footer-identity strong { display: block; color: var(--paper); font: 400 1.2rem var(--serif); }
 .footer-identity > div span { display: block; font-size: 0.74rem; }
-.footer-membership { color: var(--terra-soft); font-weight: 600; letter-spacing: 0.04em; margin: 0.15rem 0; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .footer-nav a { text-decoration: none; font-size: 0.8rem; color: rgba(255, 253, 248, 0.82); transition: color 0.25s var(--ease); }
 .footer-nav a:hover { color: var(--terra-soft); }
@@ -981,10 +1039,11 @@ footer p { margin: 0; max-width: 84ch; line-height: 1.7; }
 }
 
 /* 8. Responsive -------------------------------------------- */
-/* Only band where the nav and a three-line brand compete for the same row. */
-@media (min-width: 1081px) and (max-width: 1180px) {
-  .brand-text .brand-membership { display: none; }
-  #site-nav { gap: 1.1rem; }
+/* Only band where the nav and the brand compete for the same row. */
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .site-header { gap: 1rem; }
+  #site-nav { gap: 0.85rem; }
+  #site-nav a { font-size: 0.82rem; }
 }
 
 @media (max-width: 1080px) {
@@ -1038,8 +1097,8 @@ footer p { margin: 0; max-width: 84ch; line-height: 1.7; }
   .hero-image figcaption { left: calc(var(--gutter) + 1.25rem); bottom: 4.25rem; }
   .scroll-cue { display: none; }
 
-  .split, .support, .prepare, .faq-section, .contact { grid-template-columns: 1fr; }
-  .about-aside, .faq-intro { position: static; }
+  .split, .practitioner, .support, .prepare, .faq-section, .contact { grid-template-columns: 1fr; }
+  .about-aside, .practitioner-card, .faq-intro { position: static; }
   .section-heading { flex-direction: column; align-items: start; gap: 1.25rem; }
   .consultation-modes, .steps { grid-template-columns: 1fr; }
   .step, .step + .step {
@@ -1060,6 +1119,7 @@ footer p { margin: 0; max-width: 84ch; line-height: 1.7; }
   .quick-facts { grid-template-columns: 1fr 1fr; }
   .area-list { grid-template-columns: 1fr; }
   .marquee-group { width: max-content; min-width: 200vw; }
+  .clinic-facts div { grid-template-columns: 1fr; gap: 0.3rem; }
   .contact-details div { grid-template-columns: 34px 1fr; row-gap: 0.2rem; }
   .contact-details > div > span:not(.contact-icon) { grid-column: 2; }
   .contact-details p, .contact-details a { grid-column: 2; }
@@ -1069,6 +1129,6 @@ footer p { margin: 0; max-width: 84ch; line-height: 1.7; }
 }
 
 @media (max-width: 420px) {
-  .brand-text small:not(.brand-membership) { display: none; }
+  .brand-text small { display: none; }
   .quick-facts { grid-template-columns: 1fr; }
 }
