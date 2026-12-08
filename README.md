@@ -30,7 +30,8 @@ The defaults below are already present in `content.js`. Replace placeholder text
 | Doctor | `name` | `Dr. Salma Afroz` |
 | Doctor | `membership` | `Professional Member, Australian Homoeopathic Association (AHA)`; shown in the hero badge and the Practitioner section |
 | Doctor | `shortTitle` | `Qualified Homoeopathic Practitioner` |
-| Doctor | `photo` | Practitioner's photo, shown in the Practitioner section; e.g. `assets/salma-afroz.jpg`. Empty shows her initial instead |
+| Doctor | `showPhoto` | `true` shows the practitioner's photo; `false` gives the no-photo version (name and details only) |
+| Doctor | `photo` | Practitioner's photo, e.g. `assets/salma-afroz.jpg`; used only when `showPhoto` is `true` |
 | Doctor | `bio` | Short professional biography |
 | Doctor | `philosophy` | How she works and what she values |
 | Doctor | `credentials` | A list of licences, degrees, memberships, and years |
@@ -59,10 +60,12 @@ The defaults below are already present in `content.js`. Replace placeholder text
 | Areas | `items` | Any number of practice-interest labels |
 | Preparation | `heading`, `intro` | Before-your-visit guidance |
 | Preparation | `notes` | Any number of note lines, shown on the left of the section |
-| Preparation | `itemsIntro` | Plain line that heads the checklist, e.g. `This will include the followings:` |
+| Preparation | `notesOutro` | Line shown under the notes; empty hides it |
+| Preparation | `itemsIntro` | Plain line that heads the checklist, e.g. `This will include the following:` |
 | Preparation | `items` | Any number of questionnaire/checklist prompts |
 | Resources | `heading`, `intro` | Educational-library introduction |
-| Resources | `items` | Article objects with `category`, `title`, `summary`, `url`, and `source` |
+| Resources | `disclaimer` | Small print under the list; empty hides it |
+| Resources | `items` | Article objects with `category`, `title`, `summary`, `url`, and `source`; `category` and `summary` may be left `""` |
 | FAQ | `faqs` | Any number of `{ question, answer }` items |
 | Legal | `disclaimer` | Footer health disclaimer |
 
@@ -90,9 +93,11 @@ Avoid publishing patient names, private health information, unverified testimoni
 1. Prepare a clear portrait named `salma-afroz.jpg` (roughly 1200 × 1500 pixels, under 1 MB).
 2. In GitHub, open the `assets` folder and choose **Add file → Upload files**.
 3. Upload the image and commit it.
-4. In `content.js`, find `photo` inside the `doctor` group and set it to `photo: "assets/salma-afroz.jpg"`, then commit again.
+4. In `content.js`, inside the `doctor` group, set `photo: "assets/salma-afroz.jpg"` and `showPhoto: true`, then commit again.
 
-The photo appears in the **Practitioner** section. Until one is supplied, her initial is shown there.
+The photo then appears in the **Know your practitioner** section and beside **Meet your practitioner** near the top of the page.
+
+To switch back to the no-photo version at any time, set `showPhoto: false`. The photo path can stay filled in; it is simply not shown.
 
 ## Adding a hospital photo
 

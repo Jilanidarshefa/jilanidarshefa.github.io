@@ -52,9 +52,21 @@
     image.src = data.clinic.photo;
     image.alt = `${plain(data.clinic.name)}`;
   }
-  document.querySelector("#practitioner-photo").innerHTML = data.doctor.photo
-    ? `<img src="${escapeHtml(data.doctor.photo)}" alt="Portrait of ${escapeHtml(plain(data.doctor.name))}" loading="lazy" />`
-    : `<span aria-hidden="true">${initial(data.doctor.name)}</span>`;
+  /* The portrait appears only when doctor.showPhoto is true and doctor.photo is
+     filled in; otherwise the no-photo layout is used everywhere. */
+  const practitionerPhoto = data.doctor.showPhoto && data.doctor.photo ? escapeHtml(data.doctor.photo) : "";
+  const portraitAlt = `Portrait of ${escapeHtml(plain(data.doctor.name))}`;
+  const portraitBox = document.querySelector("#practitioner-photo");
+  const chipPhoto = document.querySelector("#hero-practitioner-photo");
+  if (practitionerPhoto) {
+    portraitBox.innerHTML = `<img src="${practitionerPhoto}" alt="${portraitAlt}" loading="lazy" />`;
+    chipPhoto.innerHTML = `<img src="${practitionerPhoto}" alt="" />`;
+    chipPhoto.hidden = false;
+  } else {
+    portraitBox.remove();
+    chipPhoto.remove();
+    document.querySelector(".practitioner-card").classList.add("no-photo");
+  }
 
   /* Rendered lists ----------------------------------------- */
   /* A fact may hold several lines; each becomes its own <dd> under the label. */
@@ -127,7 +139,9 @@
   document.querySelector("#resources-list").innerHTML = data.resources.items
     .map(
       (item) =>
-        `<article class="resource-card reveal"><p>${text(item.category)}</p><h3>${text(item.title)}</h3><div><span>${text(item.summary)}</span><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Read at ${text(item.source)} <i aria-hidden="true">↗</i></a></div></article>`
+        `<article class="resource-card reveal"><p>${text(item.category || "")}</p><h3>${text(item.title)}</h3><div>${
+          item.summary ? `<span>${text(item.summary)}</span>` : ""
+        }<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Read at ${text(item.source)} <i aria-hidden="true">↗</i></a></div></article>`
     )
     .join("");
 

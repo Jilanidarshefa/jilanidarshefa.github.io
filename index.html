@@ -53,7 +53,15 @@
           </p>
           <div class="hero-actions reveal">
             <a class="button appointment-link" href="#contact">Arrange a consultation <span aria-hidden="true" class="button-arrow">→</span></a>
-            <a class="text-link" href="#practitioner">Meet your practitioner <span aria-hidden="true">↘</span></a>
+            <a class="practitioner-chip" href="#practitioner">
+              <span class="practitioner-chip-photo" id="hero-practitioner-photo" hidden></span>
+              <span class="practitioner-chip-text">
+                <small>Meet your practitioner</small>
+                <strong data-field="doctor.name">Salma Afroz</strong>
+                <em data-field="doctor.shortTitle">Qualified Homoeopathic Practitioner</em>
+              </span>
+              <span class="practitioner-chip-arrow" aria-hidden="true">↘</span>
+            </a>
           </div>
           <dl class="quick-facts reveal" id="quick-facts"></dl>
         </div>
@@ -97,8 +105,8 @@
           <ul class="practitioner-languages" id="practitioner-languages" aria-label="Languages spoken"></ul>
         </div>
         <div class="prose reveal">
-          <p class="section-number">Your practitioner</p>
-          <h2>A practitioner who starts by listening.</h2>
+          <p class="section-number">Homoeopaths / Practitioners</p>
+          <h2>Know your practitioner</h2>
           <p class="lead" data-field="doctor.bio">Salma Afroz offers individual consultations in a respectful and unhurried setting.</p>
           <p data-field="doctor.philosophy">Her approach makes room for the details of each person’s experience—physical concerns, daily routines, and general wellbeing—while encouraging open communication with all members of your healthcare team.</p>
           <div class="credentials" id="credentials"></div>
@@ -119,6 +127,7 @@
       <section class="section prepare" id="prepare">
         <div class="prepare-heading reveal"><p class="section-number">Before your visit</p><h2 data-field="preparation.heading">A little preparation helps us listen well</h2><p data-field="preparation.intro">You do not need perfect answers. A few notes about your concerns and health history simply help make the conversation more useful.</p>
           <ul class="note-list" id="preparation-notes"></ul>
+          <p class="note-outro" data-field="preparation.notesOutro"></p>
         </div>
         <div class="prepare-panel reveal">
           <p class="panel-intro" id="preparation-items-intro"></p>

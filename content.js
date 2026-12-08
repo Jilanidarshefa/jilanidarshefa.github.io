@@ -15,9 +15,13 @@ window.SITE_CONTENT = {
     name: "Salma Afroz",
     membership: "Professional Member, Australian Homoeopathic Association (AHA)",
     shortTitle: "Qualified Homoeopathic Practitioner",
-    // Practitioner's photo, shown in the "Practitioner" section.
+    // Practitioner's photo, shown in the "Know your practitioner" section and
+    // beside "Meet your practitioner" near the top of the page.
+    // showPhoto: true  = show the photo (photo must also be filled in below)
+    // showPhoto: false = no-photo version; name and details are shown without it
+    showPhoto: false,
     // Upload the picture to the assets folder, then put its path here.
-    photo: "assets/Screenshot 2026-11-27 124853.png", // Example: "assets/salma-afroz.jpg"
+    photo: "", // Example: "assets/salma-afroz.jpg"
     bio: "Salma Afroz offers personalised consultations in a respectful, caring, and supportive environment.",
     philosophy: "Her approach allows space to explore each person’s unique life history, childhood experiences, emotional wellbeing, physical concerns, daily routines, lifestyle, and overall wellbeing. She encourages open communication and collaboration with all members of your healthcare team, supporting a holistic and individual-centred approach to care.",
     credentials: [
@@ -85,7 +89,9 @@ window.SITE_CONTENT = {
       "Acute Case Questionnaire – for a recent or sudden health concern.",
       "Chronic Case Questionnaire – for ongoing or long-term health concerns."
     ],
-    itemsIntro: "This will include the followings:",
+    // Shown under the two questionnaire notes. Leave empty ("") to hide it.
+    notesOutro: "Once your appointment is confirmed, you will receive an acute/chronic Case Questionnaire to complete before your consultation.",
+    itemsIntro: "This will include the following:",
     items: [
       "Your main concern, when it began, and how it has changed",
       "What seems to make it better or worse",
@@ -98,15 +104,20 @@ window.SITE_CONTENT = {
   resources: {
     heading: "Useful introductions",
     intro: "A small library for people who want to understand the consultation process before booking.",
-    disclaimer: "External resources are provided for general reading. They may express their authors’ views and are not medical advice or an endorsement of every claim.",
+    // Shown under the list. Leave empty ("") to hide it.
+    disclaimer: "",
+    // category and summary are optional: leave either as "" to hide it.
     items: [
+      { category: "Introduction", title: "What is Homoeopathy?", summary: "", url: "https://hpathy.com/homeopathy-papers/homeopathy-what-it-is/", source: "Hpathy" },
+      { category: "Consultations", title: "Wouldn’t It Be Better to See a Homeopath?", summary: "", url: "https://hpathy.com/homeopathy-papers/wouldnt-it-be-better-to-see-a-homeopath/", source: "Hpathy" },
       { category: "Consultations", title: "Why does a homoeopath ask so many questions?", summary: "An introduction to the detailed interview and the kinds of information commonly discussed.", url: "https://hpathy.com/homeopathy-papers/homeopathic-interview-ask-ask/", source: "Hpathy" },
+      { category: "Common questions", title: "Can Homeopathy Cure My Disease?", summary: "", url: "https://hpathy.com/homeopathy-papers/can-homeopathy-cure-disease/", source: "Hpathy" },
       { category: "Getting started", title: "Presenting a recent or short-term concern", summary: "A practical guide to organising observations before discussing a recent concern with a practitioner.", url: "https://hpathy.com/homeopathy-papers/a-flurry-of-questions-presenting-your-acute-case-to-a-homeopath/", source: "Hpathy" },
-      { category: "Evidence & decisions", title: "Questions to ask about treatment claims", summary: "Use this topic as a prompt to discuss realistic expectations, uncertainty, and when conventional medical care is needed.", url: "https://www.nccih.nih.gov/health/homeopathy", source: "NCCIH" }
+      { category: "Introduction", title: "What is Homeopathy? Definition and Details.", summary: "", url: "https://hpathy.com/abc-homeopathy/what-is-homeopathy-definition-and-details/", source: "Hpathy" }
     ]
   },
   faqs: [
-    { question: "What is homoeopathy?", answer: "Homoeopathy is a complementary-health system based on the principle of ‘like cures like’ and the use of highly diluted preparations. Scientific reviews have not found reliable evidence that homoeopathy treats health conditions beyond placebo effects. You are welcome to ask how this practice approaches care before booking." },
+    { question: "What is homoeopathy?", answer: "Homeopathy is a medical science developed by Dr. Samuel Hahnemann (1755-1843), a German physician. It is based on the principle that “like cures like”. In simple words, it means that any substance, which can produce symptoms in a healthy person, can cure similar symptoms in a person who is sick. This idea is referred to as the “Law of Similars”, and was understood by Aristotle and Hippocrates and mentioned in ancient Hindu manuscripts. It was Hahnemann, however, who turned it into a science of healing. The World Health Organization estimates that homeopathy is used by 500 million people worldwide, making it the second most widely used medicine in the world." },
     { question: "What happens in a first consultation?", answer: "The first visit is usually 45–90 minutes. You may be asked about your main concerns, general health, sleep, diet, routines, preferences, and emotional wellbeing so the practitioner can understand your experience in context." },
     { question: "Why are so many questions asked?", answer: "Homoeopathic case-taking traditionally considers the individual’s description of symptoms alongside routines, preferences, sleep, appetite, and general wellbeing. You may decline to answer anything you are uncomfortable discussing, and you can ask why information is relevant." },
     { question: "What should I bring to my appointment?", answer: "Bring a list of current medicines and supplements, relevant test reports or diagnoses, known allergies, and brief notes about your main concern. For a child, bring relevant growth, vaccination, and paediatric information. Keep prescribed medicines in their original packaging where possible." },
