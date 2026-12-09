@@ -145,8 +145,8 @@
     )
     .join("");
 
-  /* With no FAQs the whole section and every link to it are taken out. */
-  const faqs = (data.faqs || []).filter((faq) => faq && faq.question);
+  /* showFaqs: false, or an empty list, takes out the section and every link to it. */
+  const faqs = data.showFaqs === false ? [] : (data.faqs || []).filter((faq) => faq && faq.question);
   if (!faqs.length) {
     document.querySelector("#faq").remove();
     document.querySelectorAll('a[href="#faq"]').forEach((link) => link.remove());
