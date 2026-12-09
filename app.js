@@ -145,12 +145,18 @@
     )
     .join("");
 
-  document.querySelector("#faqs").innerHTML = data.faqs
+  /* With no FAQs the whole section and every link to it are taken out. */
+  const faqs = (data.faqs || []).filter((faq) => faq && faq.question);
+  if (!faqs.length) {
+    document.querySelector("#faq").remove();
+    document.querySelectorAll('a[href="#faq"]').forEach((link) => link.remove());
+  }
+  document.querySelector("#faqs")?.insertAdjacentHTML("beforeend", faqs
     .map(
       (faq, index) =>
         `<details${index === 0 ? " open" : ""}><summary><span>${text(faq.question)}</span><i aria-hidden="true"></i></summary><div class="faq-answer"><p>${text(faq.answer)}</p></div></details>`
     )
-    .join("");
+    .join(""));
 
   /* Rows appear in this order, and any row with no value is left out. */
   /* Tolerate a stray "mailto:" prefix or padding around the address. */

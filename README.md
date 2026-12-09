@@ -66,7 +66,7 @@ The defaults below are already present in `content.js`. Replace placeholder text
 | Resources | `heading`, `intro` | Educational-library introduction |
 | Resources | `disclaimer` | Small print under the list; empty hides it |
 | Resources | `items` | Article objects with `category`, `title`, `summary`, `url`, and `source`; `category` and `summary` may be left `""` |
-| FAQ | `faqs` | Any number of `{ question, answer }` items |
+| FAQ | `faqs` | Any number of `{ question, answer }` items. Empty (`faqs: []`) hides the FAQ section and its menu links; currently empty |
 | Legal | `disclaimer` | Footer health disclaimer |
 
 ### Adding list items
