@@ -41,8 +41,6 @@
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = plain(data.site.introduction);
 
-  if (!data.doctor.membership) document.querySelector(".member-badge")?.remove();
-
   const initial = (name) => plain(name).replace(/^dr\.?\s+/i, "").trim().charAt(0).toUpperCase();
 
   /* clinic.photo is the large picture at the top; doctor.photo is the portrait
