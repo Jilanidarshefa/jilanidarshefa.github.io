@@ -26,7 +26,7 @@ window.SITE_CONTENT = {
     philosophy: "Her approach allows space to explore each person’s unique life history, childhood experiences, emotional wellbeing, physical concerns, daily routines, lifestyle, and overall wellbeing. She encourages open communication and collaboration with all members of your healthcare team, supporting a holistic and individual-centred approach to care.",
     credentials: [
       "Professional Member, Australian Homoeopathic Association (AHA)",
-      "Bachelor of Homoeopathic Medicine and Surgery (BHMS)\nAssessed by VETASSESS, Australia, as comparable to an Australian Qualifications Framework (AQF) Bachelor Degree"
+      "Bachelor of Homoeopathic Medicine and Surgery (BHMS)"
     ],
     languages: ["Bengali", "English", "Persian", "Urdu", "Hindi"]
   },
@@ -133,6 +133,6 @@ window.SITE_CONTENT = {
     { question: "When should I seek urgent medical care?", answer: "Homoeopathy should not delay diagnosis, vaccination, or effective medical treatment. For severe, rapidly worsening, or emergency symptoms, contact your local emergency service or attend the nearest emergency department." }
   ],
   legal: {
-    disclaimer: "Homoeopathy is a complementary practice and is not a substitute for diagnosis or treatment by a registered medical practitioner. No outcome can be guaranteed."
+    disclaimer: ""
   }
 };
