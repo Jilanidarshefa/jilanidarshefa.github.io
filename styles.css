@@ -558,7 +558,6 @@ footer .brand-mark.has-logo { padding: 4px; background: var(--paper); }
   background: rgba(255, 253, 248, 0.7);
   box-shadow: var(--shadow-sm), var(--glass-edge);
 }
-.about-plaque span { color: var(--terra); font: 400 2rem/1 var(--serif); }
 .about-plaque p { margin: 0; font: italic 300 1.1rem/1.5 var(--serif); color: var(--forest); }
 
 .lead { font: 300 clamp(1.5rem, 2.5vw, 2.4rem)/1.32 var(--serif); margin: 0 0 1.8rem; letter-spacing: -0.02em; }
@@ -641,11 +640,9 @@ footer .brand-mark.has-logo { padding: 4px; background: var(--paper); }
 .practitioner-card > p { margin: 0; padding: 0 0.4rem; }
 .practitioner-card .practitioner-membership {
   margin-top: 0.6rem;
-  color: var(--terra);
-  font-size: 0.64rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: #000;
+  font-size: 0.86rem;
+  font-weight: 400;
   line-height: 1.5;
 }
 .practitioner-card .practitioner-title { margin-top: 0.3rem; color: var(--muted); font-size: 0.86rem; }
